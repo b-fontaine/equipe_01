@@ -13,4 +13,4 @@ Ce fichier garde la mémoire du projet : où l'on en est, ce que l'on a décidé
 
 Une entrée par décision ou par apprentissage : date, ce qui a été décidé ou appris, pourquoi.
 
-Bonjour j'essaye un truc
+
