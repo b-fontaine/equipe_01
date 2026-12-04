@@ -80,4 +80,4 @@ Elles sont comprises dans les 15 à 20 h de charge d'équipe.
 
 Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 
-- JJ/MM/AAAA : à compléter.
+- 04/12/2026 : pour commencer, l'équipe retient les stories 1, 2, 3, 4 et 7 de « À choisir pour commencer », dans l'ordre 3, 4, 1, 2, 7. Décidé par toute l'équipe. Pourquoi : la story 3 est la première conseillée, la 4 complète la même règle de jugement, les stories 1 et 2 créent les passeurs et les routes sans lesquels on ne peut rien juger, et la story 7 permet de consulter la fiche et l'historique d'un passeur. Les stories 5 et 6 ne sont pas écartées : elles viendront ensuite (le clou niveau 1 reste obligatoire).
