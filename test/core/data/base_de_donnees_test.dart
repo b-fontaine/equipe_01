@@ -64,4 +64,67 @@ void main() {
 
     await expectLater(insertion, throwsA(isA<SqliteException>()));
   });
+
+  test(
+    'la table passeurs a les colonnes attendues, en ASCII snake_case',
+    () async {
+      final colonnes = await base
+          .customSelect('PRAGMA table_info(passeurs)')
+          .get();
+
+      expect(colonnes.map((c) => c.read<String>('name')), [
+        'id',
+        'nom',
+        'voie_code',
+        'rang',
+        'renom',
+        'souffle_actuel',
+        'proprietaire',
+      ]);
+    },
+  );
+
+  Future<void> insererPasseur({
+    String nom = 'Brume-Fauve',
+    String voieCode = 'veneur',
+    int rang = 1,
+    int renom = 0,
+    int souffleActuel = 30,
+  }) => base.customStatement(
+    'INSERT INTO passeurs (nom, voie_code, rang, renom, souffle_actuel, '
+    'proprietaire) VALUES (?, ?, ?, ?, ?, ?)',
+    [nom, voieCode, rang, renom, souffleActuel, 'pseudo-demo-2'],
+  );
+
+  test('la base accepte un passeur valide', () async {
+    await insererPasseur();
+    final ligne = await base
+        .customSelect('SELECT COUNT(*) AS n FROM passeurs')
+        .getSingle();
+    expect(ligne.read<int>('n'), 1);
+  });
+
+  test('la base refuse une voie inconnue', () async {
+    await expectLater(
+      insererPasseur(voieCode: 'sorcier'),
+      throwsA(isA<SqliteException>()),
+    );
+  });
+
+  test('la base refuse un rang hors de 1 à 5', () async {
+    await expectLater(insererPasseur(rang: 0), throwsA(isA<SqliteException>()));
+    await expectLater(insererPasseur(rang: 6), throwsA(isA<SqliteException>()));
+  });
+
+  test('la base refuse un nom vide, un renom ou un souffle négatif', () async {
+    await expectLater(insererPasseur(nom: ''), throwsA(isA<SqliteException>()));
+    await expectLater(
+      insererPasseur(renom: -1),
+      throwsA(isA<SqliteException>()),
+    );
+    await expectLater(
+      insererPasseur(souffleActuel: -1),
+      throwsA(isA<SqliteException>()),
+    );
+  });
 }

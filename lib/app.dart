@@ -3,9 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/di/injection.dart';
+import 'core/presentation/accueil.dart';
 import 'core/presentation/role_cubit.dart';
 import 'features/jets/presentation/jets_cubit.dart';
-import 'features/jets/presentation/jets_page.dart';
+import 'features/passeurs/presentation/passeurs_cubit.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -16,6 +17,7 @@ class App extends StatelessWidget {
       providers: [
         BlocProvider(create: (_) => sl<RoleCubit>()),
         BlocProvider(create: (_) => sl<JetsCubit>()..charger()),
+        BlocProvider(create: (_) => sl<PasseursCubit>()..charger()),
       ],
       child: MaterialApp(
         title: 'Projet fil rouge',
@@ -24,7 +26,7 @@ class App extends StatelessWidget {
         locale: const Locale('fr', 'FR'),
         supportedLocales: const [Locale('fr', 'FR')],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        home: const JetsPage(),
+        home: const Accueil(),
       ),
     );
   }

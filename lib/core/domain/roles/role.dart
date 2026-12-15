@@ -1,8 +1,8 @@
-// Les deux rôles de démonstration. Chaque équipe les remplace par ceux de son thème.
+// Les deux rôles du thème A : le greffier tient le registre, le passeur consulte.
 
 enum Role {
-  meneur('Meneur'),
-  joueur('Joueur');
+  greffier('Greffier'),
+  passeur('Passeur');
 
   const Role(this.libelle);
 
