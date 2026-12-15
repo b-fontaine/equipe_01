@@ -1,4 +1,4 @@
-# Projet de l'équipe n° X : le registre d'un comptoir de Passeurs (thème A)
+# Projet de l'équipe n° 01 : le registre d'un comptoir de Passeurs (thème A)
 
 Nom de notre comptoir : à compléter par l'équipe.
 
@@ -48,15 +48,13 @@ Critères d'acceptation :
 
 ## Rôles dans l'équipe
 
-À compléter. Dans une équipe de 3, les rôles se cumulent ; dans une équipe de 5, le dernier rôle s'ajoute. Dans tous les cas, chacun relit au moins une PR d'un autre.
+L'équipe compte 3 membres : les deux derniers rôles du gabarit (équipes de 4 ou 5) sont repris par les trois premiers. Chacun relit au moins une PR d'un autre.
 
 | Rôle | Ce qu'il tient | Identifiant GitHub |
 |---|---|---|
-| Gardien produit et conformité | ce fichier, `docs/monde.md`, les cas d'acceptation, la fiche de conformité | à compléter |
-| Gardien des données | modèle, migrations, seed, import CSV | à compléter |
-| Gardien du harnais et de la CI | `AGENTS.md`, garde-fous de l'agent (permissions et hooks : `.claude/settings.json`, `.agents/hooks.json`), GitHub Actions, test d'architecture sur l'aléa | à compléter |
-| Gardien conformité (équipe de 4 ou 5) | fiche, pseudonymisation, originalité du monde, contact avec le RSSI | à compléter |
-| Gardien de la démonstration (équipe de 5) | README testé à froid, lexique et jeu de données de soutenance, scénario de démonstration | à compléter |
+| Gardien produit et conformité | ce fichier, `docs/monde.md`, les cas d'acceptation, la fiche de conformité, le contact avec le RSSI, le lexique et le scénario de démonstration | @Strahmonstre |
+| Gardien des données | modèle, migrations, seed, import CSV, jeu de données de démonstration | @maxdems-hub |
+| Gardien du harnais et de la CI | `AGENTS.md`, garde-fous de l'agent (permissions et hooks : `.claude/settings.json`, `.agents/hooks.json`), GitHub Actions, test d'architecture sur l'aléa, `JOURNAL.md`, README testé à froid | @Cheick-BAMBA |
 
 ## Mesures de conformité obligatoires
 
@@ -81,3 +79,4 @@ Elles sont comprises dans les 15 à 20 h de charge d'équipe.
 Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 
 - 04/12/2026 : pour commencer, l'équipe retient les stories 1, 2, 3, 4 et 7 de « À choisir pour commencer », dans l'ordre 3, 4, 1, 2, 7. Décidé par toute l'équipe. Pourquoi : la story 3 est la première conseillée, la 4 complète la même règle de jugement, les stories 1 et 2 créent les passeurs et les routes sans lesquels on ne peut rien juger, et la story 7 permet de consulter la fiche et l'historique d'un passeur. Les stories 5 et 6 ne sont pas écartées : elles viendront ensuite (le clou niveau 1 reste obligatoire).
+- 15/12/2026 : répartition des rôles pour une équipe de 3 (voir « Rôles dans l'équipe »). Proposée par @maxdems-hub, à confirmer par les deux autres membres à la relecture de la PR. Pourquoi : @maxdems-hub a déjà écrit la première migration ; les cas d'acceptation doivent être écrits par quelqu'un qui n'a pas écrit le code du jugement ; le harnais et la CI reviennent au troisième membre.
