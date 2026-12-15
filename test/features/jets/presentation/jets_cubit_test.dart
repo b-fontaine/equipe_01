@@ -49,7 +49,7 @@ void main() {
 
   blocTest<JetsCubit, JetsState>(
     'charger affiche le chargement, puis l’historique',
-    build: () => construire(Role.joueur),
+    build: () => construire(Role.passeur),
     act: (cubit) => cubit.charger(),
     expect: () => [
       const JetsChargement(),
@@ -59,7 +59,7 @@ void main() {
 
   blocTest<JetsCubit, JetsState>(
     'lancer affiche le jet obtenu et l’historique à jour',
-    build: () => construire(Role.joueur),
+    build: () => construire(Role.passeur),
     act: (cubit) => cubit.lancer(),
     expect: () => [
       JetsPret(historique: [jetReussi], dernierJet: jetReussi),
@@ -67,8 +67,8 @@ void main() {
   );
 
   blocTest<JetsCubit, JetsState>(
-    'vider est refusé au joueur : l’historique reste, une alerte s’affiche',
-    build: () => construire(Role.joueur),
+    'vider est refusé au passeur : l’historique reste, une alerte s’affiche',
+    build: () => construire(Role.passeur),
     seed: () => JetsPret(historique: [jetReussi]),
     act: (cubit) => cubit.vider(),
     expect: () => [
@@ -80,8 +80,8 @@ void main() {
   );
 
   blocTest<JetsCubit, JetsState>(
-    'vider est permis au meneur : l’historique devient vide',
-    build: () => construire(Role.meneur),
+    'vider est permis au greffier : l’historique devient vide',
+    build: () => construire(Role.greffier),
     seed: () => JetsPret(historique: [jetReussi]),
     act: (cubit) => cubit.vider(),
     expect: () => [const JetsPret(historique: [])],
@@ -89,7 +89,7 @@ void main() {
 
   blocTest<JetsCubit, JetsState>(
     'un second refus identique affiche de nouveau l’alerte',
-    build: () => construire(Role.joueur),
+    build: () => construire(Role.passeur),
     seed: () => JetsPret(historique: [jetReussi]),
     act: (cubit) async {
       await cubit.vider();
@@ -107,7 +107,7 @@ void main() {
     setUp: () =>
         when(() => repository.vider())
             .thenThrow(Exception('base indisponible')),
-    build: () => construire(Role.meneur),
+    build: () => construire(Role.greffier),
     seed: () => JetsPret(historique: [jetReussi]),
     act: (cubit) => cubit.vider(),
     expect: () => [isA<JetsErreur>()],

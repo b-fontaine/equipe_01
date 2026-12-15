@@ -1,4 +1,4 @@
-// Cas d'usage protégé : seul le meneur peut vider l'historique des jets.
+// Cas d'usage protégé : seul le greffier peut vider l'historique des jets.
 import '../../../../core/domain/roles/require_role.dart';
 import '../../../../core/domain/roles/role.dart';
 import '../../../../core/domain/roles/utilisateur_courant.dart';
@@ -7,7 +7,7 @@ import '../repositories/jets_repository.dart';
 class ViderHistorique {
   ViderHistorique(this._repository, this._utilisateur);
 
-  static const garde = RequireRole({Role.meneur});
+  static const garde = RequireRole({Role.greffier});
 
   final JetsRepository _repository;
   final UtilisateurCourant _utilisateur;

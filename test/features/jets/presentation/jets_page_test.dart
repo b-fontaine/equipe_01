@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../../helpers/ouvrir_application.dart';
 
 void main() {
-  const messageDeRefus = 'Accès refusé : action réservée au rôle Meneur.';
+  const messageDeRefus = 'Accès refusé : action réservée au rôle Greffier.';
 
-  testWidgets('le joueur voit le refus à chaque tentative de vider', (
+  testWidgets('le passeur voit le refus à chaque tentative de vider', (
     tester,
   ) async {
     await ouvrirApplication(tester);

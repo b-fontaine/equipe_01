@@ -1,4 +1,4 @@
-// Test du cas d'usage protégé ViderHistorique : refus pour le joueur, accord pour le meneur.
+// Test du cas d'usage protégé ViderHistorique : refus pour le passeur, accord pour le greffier.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:projet_fil_rouge/core/domain/roles/require_role.dart';
@@ -16,20 +16,20 @@ void main() {
     when(() => repository.vider()).thenAnswer((_) async {});
   });
 
-  test('refuse au joueur de vider l’historique, sans rien effacer', () async {
+  test('refuse au passeur de vider l’historique, sans rien effacer', () async {
     final vider = ViderHistorique(
       repository,
-      UtilisateurCourantSimule(role: Role.joueur),
+      UtilisateurCourantSimule(role: Role.passeur),
     );
 
     await expectLater(vider(), throwsA(isA<AccesRefuse>()));
     verifyNever(() => repository.vider());
   });
 
-  test('permet au meneur de vider l’historique', () async {
+  test('permet au greffier de vider l’historique', () async {
     final vider = ViderHistorique(
       repository,
-      UtilisateurCourantSimule(role: Role.meneur),
+      UtilisateurCourantSimule(role: Role.greffier),
     );
 
     await vider();
