@@ -2,9 +2,9 @@
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projet_fil_rouge/core/data/base_de_donnees.dart';
+import 'package:projet_fil_rouge/core/domain/entities/passeur.dart';
+import 'package:projet_fil_rouge/core/domain/entities/voie.dart';
 import 'package:projet_fil_rouge/features/passeurs/data/passeurs_repository_drift.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/passeur.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/voie.dart';
 
 void main() {
   late BaseDeDonnees base;

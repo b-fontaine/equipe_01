@@ -1,11 +1,11 @@
 // Tests du cas d'usage InscrirePasseur : réservé au greffier, rang 1 et souffle de la voie.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:projet_fil_rouge/core/domain/entities/passeur.dart';
+import 'package:projet_fil_rouge/core/domain/entities/voie.dart';
 import 'package:projet_fil_rouge/core/domain/roles/require_role.dart';
 import 'package:projet_fil_rouge/core/domain/roles/role.dart';
 import 'package:projet_fil_rouge/core/domain/roles/utilisateur_courant.dart';
 import 'package:projet_fil_rouge/features/passeurs/domain/usecases/inscrire_passeur.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/passeur.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/voie.dart';
 
 import '../../../../helpers/fausses_pieces.dart';
 

@@ -1,5 +1,5 @@
 // Contrat d'accès au registre des passeurs : le domaine dit ce dont il a besoin, la couche data dit comment.
-import '../../../traversees/domain/entities/passeur.dart';
+import '../../../../core/domain/entities/passeur.dart';
 
 abstract interface class PasseursRepository {
   /// Enregistre un passeur et le renvoie avec son identifiant.

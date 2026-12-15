@@ -2,8 +2,8 @@
 import 'package:drift/drift.dart';
 
 import '../../../core/data/base_de_donnees.dart';
-import '../../traversees/domain/entities/passeur.dart';
-import '../../traversees/domain/entities/voie.dart';
+import '../../../core/domain/entities/passeur.dart';
+import '../../../core/domain/entities/voie.dart';
 import '../domain/repositories/passeurs_repository.dart';
 
 class PasseursRepositoryDrift implements PasseursRepository {

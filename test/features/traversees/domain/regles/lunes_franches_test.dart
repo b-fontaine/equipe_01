@@ -1,16 +1,16 @@
 // Tests de la règle 2 (lunes franches) : éclat de 1 à 20, pleine cendrelune et lune noire.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/nature_de_peril.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/passeur.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/route_de_traversee.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/voie.dart';
+import 'package:projet_fil_rouge/core/domain/entities/nature_de_peril.dart';
+import 'package:projet_fil_rouge/core/domain/entities/passeur.dart';
+import 'package:projet_fil_rouge/core/domain/entities/route_de_traversee.dart';
+import 'package:projet_fil_rouge/core/domain/entities/voie.dart';
 import 'package:projet_fil_rouge/features/traversees/domain/regles/juger_traversee.dart';
 
 void main() {
   group('lune noire et pleine cendrelune, cas de l’énoncé', () {
     test('veneur de rang 5, route bete de péril 5, éclat 1 : rompue_lune_noire malgré un total de 11', () {
       final jugement = jugerTraversee(
-        const Passeur(voie: Voie.veneur, rang: 5),
+        const Passeur(voie: Voie.veneur, rang: 5, souffleActuel: 70),
         const RouteDeTraversee(nature: NatureDePeril.bete, peril: 5),
         1,
       );
@@ -22,7 +22,7 @@ void main() {
 
     test('lanternier de rang 1, route bete de péril 40, éclat 20 : tenue_pleine_lune avec un total de 21', () {
       final jugement = jugerTraversee(
-        const Passeur(voie: Voie.lanternier, rang: 1),
+        const Passeur(voie: Voie.lanternier, rang: 1, souffleActuel: 16),
         const RouteDeTraversee(nature: NatureDePeril.bete, peril: 40),
         20,
       );
@@ -41,7 +41,7 @@ void main() {
   });
 
   group('un éclat hors de 1 à 20 est refusé (eclat_invalide)', () {
-    const passeur = Passeur(voie: Voie.veneur, rang: 1);
+    const passeur = Passeur(voie: Voie.veneur, rang: 1, souffleActuel: 30);
     const route = RouteDeTraversee(nature: NatureDePeril.bete, peril: 17);
 
     for (final eclat in [0, -3, 21, 100]) {
@@ -61,7 +61,7 @@ void main() {
   });
 
   group('les bornes 1 et 20 sont acceptées', () {
-    const passeur = Passeur(voie: Voie.veneur, rang: 1);
+    const passeur = Passeur(voie: Voie.veneur, rang: 1, souffleActuel: 30);
     const route = RouteDeTraversee(nature: NatureDePeril.bete, peril: 17);
 
     test('éclat 2 : jugement ordinaire (total 8, rompue)', () {

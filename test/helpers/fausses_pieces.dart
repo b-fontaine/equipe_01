@@ -1,10 +1,10 @@
 // Fausses pièces partagées par les tests : elles remplacent le hasard, l'heure et les repositories.
 import 'package:mocktail/mocktail.dart';
+import 'package:projet_fil_rouge/core/domain/entities/passeur.dart';
 import 'package:projet_fil_rouge/core/domain/services/horloge.dart';
 import 'package:projet_fil_rouge/features/jets/domain/repositories/jets_repository.dart';
 import 'package:projet_fil_rouge/features/jets/domain/services/source_de_hasard.dart';
 import 'package:projet_fil_rouge/features/passeurs/domain/repositories/passeurs_repository.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/passeur.dart';
 
 /// Source de hasard qui renvoie toujours la même valeur.
 class FausseSourceDeHasard implements SourceDeHasard {

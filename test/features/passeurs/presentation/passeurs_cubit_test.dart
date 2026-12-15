@@ -1,14 +1,14 @@
 // Tests du PasseursCubit avec blocTest : charger, inscrire, refus pour le passeur.
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:projet_fil_rouge/core/domain/entities/passeur.dart';
+import 'package:projet_fil_rouge/core/domain/entities/voie.dart';
 import 'package:projet_fil_rouge/core/domain/roles/role.dart';
 import 'package:projet_fil_rouge/core/domain/roles/utilisateur_courant.dart';
 import 'package:projet_fil_rouge/features/passeurs/domain/usecases/inscrire_passeur.dart';
 import 'package:projet_fil_rouge/features/passeurs/domain/usecases/lire_registre.dart';
 import 'package:projet_fil_rouge/features/passeurs/presentation/passeurs_cubit.dart';
 import 'package:projet_fil_rouge/features/passeurs/presentation/passeurs_state.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/passeur.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/voie.dart';
 
 import '../../../helpers/fausses_pieces.dart';
 

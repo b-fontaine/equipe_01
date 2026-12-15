@@ -1,7 +1,7 @@
 // Étape « une route de nature {'…'} avec un péril de {n} » : fixe la route à traverser.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/nature_de_peril.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/route_de_traversee.dart';
+import 'package:projet_fil_rouge/core/domain/entities/nature_de_peril.dart';
+import 'package:projet_fil_rouge/core/domain/entities/route_de_traversee.dart';
 
 import '../helpers/traversee_en_cours.dart';
 

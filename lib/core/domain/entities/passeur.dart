@@ -10,7 +10,7 @@ class Passeur extends Equatable {
     required this.voie,
     required this.rang,
     this.renom = 0,
-    this.souffleActuel = 0,
+    required this.souffleActuel,
     this.proprietaire = '',
   });
 
@@ -29,7 +29,7 @@ class Passeur extends Equatable {
   /// Points de réputation cumulés.
   final int renom;
 
-  /// Points d'endurance restants.
+  /// Points d'endurance restants. Obligatoire : 0 veut dire « épuisé », jamais « non renseigné ».
   final int souffleActuel;
 
   /// Identifiant (pseudonyme) de l'utilisateur à qui appartient la fiche.

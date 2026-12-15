@@ -1,6 +1,6 @@
 // Règle métier pure : l'aptitude d'une voie face à une nature de péril (valeurs figées de l'énoncé).
-import '../entities/nature_de_peril.dart';
-import '../entities/voie.dart';
+import '../../../../core/domain/entities/nature_de_peril.dart';
+import '../../../../core/domain/entities/voie.dart';
 
 /// Bonus qu'apporte la [voie] d'un passeur face à une route de [nature] donnée.
 int aptitude(Voie voie, NatureDePeril nature) => switch ((voie, nature)) {

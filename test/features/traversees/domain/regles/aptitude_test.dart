@@ -1,7 +1,7 @@
 // Tests de la table des aptitudes : ce que chaque voie apporte face à chaque nature de péril.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/nature_de_peril.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/voie.dart';
+import 'package:projet_fil_rouge/core/domain/entities/nature_de_peril.dart';
+import 'package:projet_fil_rouge/core/domain/entities/voie.dart';
 import 'package:projet_fil_rouge/features/traversees/domain/regles/aptitude.dart';
 
 void main() {
