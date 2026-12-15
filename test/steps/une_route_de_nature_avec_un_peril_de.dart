@@ -14,5 +14,7 @@ Future<void> uneRouteDeNatureAvecUnPerilDe(
   TraverseeEnCours.route = RouteDeTraversee(
     nature: NatureDePeril.values.byName(nature),
     peril: peril.toInt(),
+    usure: 6,
+    renomPromis: 100,
   );
 }

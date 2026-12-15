@@ -13,7 +13,12 @@ void main() {
       () {
         final jugement = jugerTraversee(
           const Passeur(voie: Voie.veneur, rang: 1, souffleActuel: 30),
-          const RouteDeTraversee(nature: NatureDePeril.bete, peril: 17),
+          const RouteDeTraversee(
+            nature: NatureDePeril.bete,
+            peril: 17,
+            usure: 6,
+            renomPromis: 100,
+          ),
           11,
         );
 
@@ -25,7 +30,12 @@ void main() {
     test('même passeur, même route, éclat 10 : total 16, rompue', () {
       final jugement = jugerTraversee(
         const Passeur(voie: Voie.veneur, rang: 1, souffleActuel: 30),
-        const RouteDeTraversee(nature: NatureDePeril.bete, peril: 17),
+        const RouteDeTraversee(
+          nature: NatureDePeril.bete,
+          peril: 17,
+          usure: 6,
+          renomPromis: 100,
+        ),
         10,
       );
 
@@ -38,7 +48,12 @@ void main() {
       () {
         final jugement = jugerTraversee(
           const Passeur(voie: Voie.heraut, rang: 1, souffleActuel: 24),
-          const RouteDeTraversee(nature: NatureDePeril.faction, peril: 10),
+          const RouteDeTraversee(
+            nature: NatureDePeril.faction,
+            peril: 10,
+            usure: 4,
+            renomPromis: 400,
+          ),
           10,
         );
 
@@ -61,7 +76,12 @@ void main() {
         () {
           final jugement = jugerTraversee(
             Passeur(voie: Voie.veneur, rang: c.rang, souffleActuel: 30),
-            const RouteDeTraversee(nature: NatureDePeril.bete, peril: 17),
+            const RouteDeTraversee(
+              nature: NatureDePeril.bete,
+              peril: 17,
+              usure: 6,
+              renomPromis: 100,
+            ),
             11,
           );
 

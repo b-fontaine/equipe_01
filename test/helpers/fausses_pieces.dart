@@ -1,10 +1,12 @@
 // Fausses pièces partagées par les tests : elles remplacent le hasard, l'heure et les repositories.
 import 'package:mocktail/mocktail.dart';
 import 'package:projet_fil_rouge/core/domain/entities/passeur.dart';
+import 'package:projet_fil_rouge/core/domain/entities/route_de_traversee.dart';
 import 'package:projet_fil_rouge/core/domain/services/horloge.dart';
 import 'package:projet_fil_rouge/features/jets/domain/repositories/jets_repository.dart';
 import 'package:projet_fil_rouge/features/jets/domain/services/source_de_hasard.dart';
 import 'package:projet_fil_rouge/features/passeurs/domain/repositories/passeurs_repository.dart';
+import 'package:projet_fil_rouge/features/routes/domain/repositories/routes_repository.dart';
 
 /// Source de hasard qui renvoie toujours la même valeur.
 class FausseSourceDeHasard implements SourceDeHasard {
@@ -42,4 +44,23 @@ class FauxPasseursRepository implements PasseursRepository {
 
   @override
   Future<List<Passeur>> tous() async => List.of(passeurs);
+}
+
+/// Routes en mémoire : attribue les identifiants 1, 2, 3… ; [enPanne] simule une base indisponible.
+class FauxRoutesRepository implements RoutesRepository {
+  final routes = <RouteDeTraversee>[];
+  bool enPanne = false;
+
+  @override
+  Future<RouteDeTraversee> enregistrer(RouteDeTraversee route) async {
+    final enregistree = route.copierAvecId(routes.length + 1);
+    routes.add(enregistree);
+    return enregistree;
+  }
+
+  @override
+  Future<List<RouteDeTraversee>> toutes() async {
+    if (enPanne) throw Exception('base indisponible');
+    return List.of(routes);
+  }
 }
