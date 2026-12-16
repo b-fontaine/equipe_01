@@ -1,9 +1,9 @@
 // Tests unitaires de la règle jugerTraversee (règle 3 : total et passage).
 import 'package:flutter_test/flutter_test.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/nature_de_peril.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/passeur.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/route_de_traversee.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/voie.dart';
+import 'package:projet_fil_rouge/core/domain/entities/nature_de_peril.dart';
+import 'package:projet_fil_rouge/core/domain/entities/passeur.dart';
+import 'package:projet_fil_rouge/core/domain/entities/route_de_traversee.dart';
+import 'package:projet_fil_rouge/core/domain/entities/voie.dart';
 import 'package:projet_fil_rouge/features/traversees/domain/regles/juger_traversee.dart';
 
 void main() {
@@ -12,8 +12,13 @@ void main() {
       'veneur de rang 1, route bete de péril 17, éclat 11 : total 17, tenue',
       () {
         final jugement = jugerTraversee(
-          const Passeur(voie: Voie.veneur, rang: 1),
-          const RouteDeTraversee(nature: NatureDePeril.bete, peril: 17),
+          const Passeur(voie: Voie.veneur, rang: 1, souffleActuel: 30),
+          const RouteDeTraversee(
+            nature: NatureDePeril.bete,
+            peril: 17,
+            usure: 6,
+            renomPromis: 100,
+          ),
           11,
         );
 
@@ -24,8 +29,13 @@ void main() {
 
     test('même passeur, même route, éclat 10 : total 16, rompue', () {
       final jugement = jugerTraversee(
-        const Passeur(voie: Voie.veneur, rang: 1),
-        const RouteDeTraversee(nature: NatureDePeril.bete, peril: 17),
+        const Passeur(voie: Voie.veneur, rang: 1, souffleActuel: 30),
+        const RouteDeTraversee(
+          nature: NatureDePeril.bete,
+          peril: 17,
+          usure: 6,
+          renomPromis: 100,
+        ),
         10,
       );
 
@@ -37,8 +47,13 @@ void main() {
       'heraut de rang 1, route faction de péril 10, éclat 10 : total 16, tenue',
       () {
         final jugement = jugerTraversee(
-          const Passeur(voie: Voie.heraut, rang: 1),
-          const RouteDeTraversee(nature: NatureDePeril.faction, peril: 10),
+          const Passeur(voie: Voie.heraut, rang: 1, souffleActuel: 24),
+          const RouteDeTraversee(
+            nature: NatureDePeril.faction,
+            peril: 10,
+            usure: 4,
+            renomPromis: 400,
+          ),
           10,
         );
 
@@ -60,8 +75,13 @@ void main() {
         'veneur de rang ${c.rang}, route bete, éclat 11 : total ${c.attendu}',
         () {
           final jugement = jugerTraversee(
-            Passeur(voie: Voie.veneur, rang: c.rang),
-            const RouteDeTraversee(nature: NatureDePeril.bete, peril: 17),
+            Passeur(voie: Voie.veneur, rang: c.rang, souffleActuel: 30),
+            const RouteDeTraversee(
+              nature: NatureDePeril.bete,
+              peril: 17,
+              usure: 6,
+              renomPromis: 100,
+            ),
             11,
           );
 

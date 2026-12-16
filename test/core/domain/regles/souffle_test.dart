@@ -1,7 +1,7 @@
 // Tests du souffle au rang 1 de chaque voie (valeurs figées de l'énoncé).
 import 'package:flutter_test/flutter_test.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/voie.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/regles/souffle.dart';
+import 'package:projet_fil_rouge/core/domain/entities/voie.dart';
+import 'package:projet_fil_rouge/core/domain/regles/souffle.dart';
 
 void main() {
   const attendus = {

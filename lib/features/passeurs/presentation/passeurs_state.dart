@@ -1,7 +1,7 @@
 // États de l'écran du registre : ce que la page doit afficher à chaque instant.
 import 'package:equatable/equatable.dart';
 
-import '../../traversees/domain/entities/passeur.dart';
+import '../../../core/domain/entities/passeur.dart';
 
 sealed class PasseursState extends Equatable {
   const PasseursState();

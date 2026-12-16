@@ -1,11 +1,11 @@
 // Cas d'usage protégé (story 1) : seul le greffier inscrit un passeur, au rang 1,
 // avec le souffle de départ de sa voie.
+import '../../../../core/domain/entities/passeur.dart';
+import '../../../../core/domain/entities/voie.dart';
+import '../../../../core/domain/regles/souffle.dart';
 import '../../../../core/domain/roles/require_role.dart';
 import '../../../../core/domain/roles/role.dart';
 import '../../../../core/domain/roles/utilisateur_courant.dart';
-import '../../../traversees/domain/entities/passeur.dart';
-import '../../../traversees/domain/entities/voie.dart';
-import '../../../traversees/domain/regles/souffle.dart';
 import '../repositories/passeurs_repository.dart';
 
 /// Erreur levée quand le nom du passeur est vide.

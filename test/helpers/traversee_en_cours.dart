@@ -1,7 +1,7 @@
 // État partagé par les étapes du scénario « Jugement d'une traversée » :
 // chaque étape remplit une pièce, puis « l'éclat de la lune est » lance le jugement.
-import 'package:projet_fil_rouge/features/traversees/domain/entities/passeur.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/route_de_traversee.dart';
+import 'package:projet_fil_rouge/core/domain/entities/passeur.dart';
+import 'package:projet_fil_rouge/core/domain/entities/route_de_traversee.dart';
 import 'package:projet_fil_rouge/features/traversees/domain/regles/juger_traversee.dart';
 
 class TraverseeEnCours {

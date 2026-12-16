@@ -1,8 +1,8 @@
 // Cubit de l'écran du registre : reçoit les actions de l'utilisateur et produit les états.
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/domain/entities/voie.dart';
 import '../../../core/domain/roles/require_role.dart';
-import '../../traversees/domain/entities/voie.dart';
 import '../domain/usecases/inscrire_passeur.dart';
 import '../domain/usecases/lire_registre.dart';
 import 'passeurs_state.dart';

@@ -127,4 +127,58 @@ void main() {
       throwsA(isA<SqliteException>()),
     );
   });
+
+  test(
+    'la table routes a les colonnes attendues, en ASCII snake_case',
+    () async {
+      final colonnes = await base
+          .customSelect('PRAGMA table_info(routes)')
+          .get();
+
+      expect(colonnes.map((c) => c.read<String>('name')), [
+        'id',
+        'titre',
+        'nature',
+        'peril',
+        'usure',
+        'renom_promis',
+        'statut',
+      ]);
+    },
+  );
+
+  Future<void> insererRoute({
+    String titre = 'Gué des Saules',
+    String nature = 'bete',
+    int peril = 17,
+    int usure = 6,
+    int renomPromis = 100,
+    String statut = 'ouverte',
+  }) => base.customStatement(
+    'INSERT INTO routes (titre, nature, peril, usure, renom_promis, statut) '
+    'VALUES (?, ?, ?, ?, ?, ?)',
+    [titre, nature, peril, usure, renomPromis, statut],
+  );
+
+  test('la base accepte une route valide', () async {
+    await insererRoute();
+    final ligne = await base
+        .customSelect('SELECT COUNT(*) AS n FROM routes')
+        .getSingle();
+    expect(ligne.read<int>('n'), 1);
+  });
+
+  test('la base refuse une route aux valeurs interdites', () async {
+    final interdites = [
+      () => insererRoute(titre: ''),
+      () => insererRoute(nature: 'dragon'),
+      () => insererRoute(peril: 0),
+      () => insererRoute(usure: -1),
+      () => insererRoute(renomPromis: -1),
+      () => insererRoute(statut: 'perdue'),
+    ];
+    for (final insertion in interdites) {
+      await expectLater(insertion(), throwsA(isA<SqliteException>()));
+    }
+  });
 }

@@ -9,6 +9,7 @@ import 'generated/schema.dart';
 
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
+import 'generated/schema_v3.dart' as v3;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -67,6 +68,44 @@ void main() {
       validateItems: (newDb) async {
         expect(await newDb.select(newDb.jets).get(), [jetApresMigration]);
         expect(await newDb.select(newDb.passeurs).get(), isEmpty);
+      },
+    );
+  });
+
+  // La version 3 ajoute la table routes : les passeurs déjà inscrits doivent survivre.
+  test('la migration de v2 à v3 garde les passeurs existants', () async {
+    await verifier.testWithDataIntegrity(
+      oldVersion: 2,
+      newVersion: 3,
+      createOld: v2.DatabaseAtV2.new,
+      createNew: v3.DatabaseAtV3.new,
+      openTestedDatabase: BaseDeDonnees.new,
+      createItems: (batch, oldDb) {
+        batch.insertAll(oldDb.passeurs, [
+          const v2.PasseursData(
+            id: 1,
+            nom: 'Brume-Fauve',
+            voieCode: 'veneur',
+            rang: 1,
+            renom: 0,
+            souffleActuel: 30,
+            proprietaire: 'pseudo-demo-2',
+          ),
+        ]);
+      },
+      validateItems: (newDb) async {
+        expect(await newDb.select(newDb.passeurs).get(), [
+          const v3.PasseursData(
+            id: 1,
+            nom: 'Brume-Fauve',
+            voieCode: 'veneur',
+            rang: 1,
+            renom: 0,
+            souffleActuel: 30,
+            proprietaire: 'pseudo-demo-2',
+          ),
+        ]);
+        expect(await newDb.select(newDb.routes).get(), isEmpty);
       },
     );
   });

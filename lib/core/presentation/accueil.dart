@@ -1,8 +1,9 @@
-// Page d'accueil : une barre de navigation entre l'exemple des jets et le registre des passeurs.
+// Page d'accueil : une barre de navigation entre l'exemple des jets, le registre des passeurs et les routes.
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/jets/presentation/jets_page.dart';
 import '../../features/passeurs/presentation/passeurs_page.dart';
+import '../../features/routes/presentation/routes_page.dart';
 
 class Accueil extends StatefulWidget {
   const Accueil({super.key});
@@ -19,7 +20,7 @@ class _AccueilState extends State<Accueil> {
     return Scaffold(
       body: IndexedStack(
         index: _onglet,
-        children: const [JetsPage(), PasseursPage()],
+        children: const [JetsPage(), PasseursPage(), RoutesPage()],
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _onglet,
@@ -27,6 +28,7 @@ class _AccueilState extends State<Accueil> {
         destinations: const [
           NavigationDestination(icon: Icon(Icons.casino), label: 'Jets de dé'),
           NavigationDestination(icon: Icon(Icons.groups), label: 'Passeurs'),
+          NavigationDestination(icon: Icon(Icons.route), label: 'Routes'),
         ],
       ),
     );

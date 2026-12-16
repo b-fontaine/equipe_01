@@ -1,7 +1,7 @@
 // Étape « un veneur de rang {n} » : repart d'une traversée vide avec un veneur du rang donné.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/passeur.dart';
-import 'package:projet_fil_rouge/features/traversees/domain/entities/voie.dart';
+import 'package:projet_fil_rouge/core/domain/entities/passeur.dart';
+import 'package:projet_fil_rouge/core/domain/entities/voie.dart';
 
 import '../helpers/traversee_en_cours.dart';
 
@@ -9,5 +9,9 @@ import '../helpers/traversee_en_cours.dart';
 Future<void> unVeneurDeRang(WidgetTester tester, num rang) async {
   TraverseeEnCours.vider();
   addTearDown(TraverseeEnCours.vider);
-  TraverseeEnCours.passeur = Passeur(voie: Voie.veneur, rang: rang.toInt());
+  TraverseeEnCours.passeur = Passeur(
+    voie: Voie.veneur,
+    rang: rang.toInt(),
+    souffleActuel: 30,
+  );
 }

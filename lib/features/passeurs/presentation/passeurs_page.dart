@@ -2,9 +2,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/domain/entities/voie.dart';
 import '../../../core/presentation/lexique.dart';
 import '../../../core/presentation/selecteur_de_role.dart';
-import '../../traversees/domain/entities/voie.dart';
 import 'passeurs_cubit.dart';
 import 'passeurs_state.dart';
 

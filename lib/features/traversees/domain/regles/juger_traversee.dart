@@ -3,8 +3,8 @@
 // Les autres sous-règles (souffle, usure, renom, rang) viendront dans les stories suivantes.
 import 'package:equatable/equatable.dart';
 
-import '../entities/passeur.dart';
-import '../entities/route_de_traversee.dart';
+import '../../../../core/domain/entities/passeur.dart';
+import '../../../../core/domain/entities/route_de_traversee.dart';
 import 'aptitude.dart';
 
 /// Issue d'une traversée ; [code] est le code du domaine, enregistré tel quel.
