@@ -181,4 +181,58 @@ void main() {
       await expectLater(insertion(), throwsA(isA<SqliteException>()));
     }
   });
+
+  test('la table traversees a les colonnes attendues', () async {
+    final colonnes = await base
+        .customSelect('PRAGMA table_info(traversees)')
+        .get();
+
+    expect(colonnes.map((c) => c.read<String>('name')), [
+      'id',
+      'passeur_id',
+      'route_id',
+      'eclat',
+      'total',
+      'issue',
+      'rang_avant',
+    ]);
+  });
+
+  Future<void> insererTraversee({
+    int passeurId = 1,
+    int routeId = 1,
+    int eclat = 11,
+    String issue = 'tenue',
+    int rangAvant = 1,
+  }) => base.customStatement(
+    'INSERT INTO traversees '
+    '(passeur_id, route_id, eclat, total, issue, rang_avant) '
+    'VALUES (?, ?, ?, 17, ?, ?)',
+    [passeurId, routeId, eclat, issue, rangAvant],
+  );
+
+  test(
+    'la base refuse une traversée orpheline ou aux valeurs interdites',
+    () async {
+      await base.customStatement(
+        'INSERT INTO passeurs '
+        '(nom, voie_code, rang, renom, souffle_actuel, proprietaire) '
+        "VALUES ('Brume-Fauve', 'veneur', 1, 0, 30, 'pseudo-demo-1')",
+      );
+      await insererRoute();
+      await insererTraversee();
+
+      final interdites = [
+        () => insererTraversee(passeurId: 99),
+        () => insererTraversee(routeId: 99),
+        () => insererTraversee(eclat: 0),
+        () => insererTraversee(eclat: 21),
+        () => insererTraversee(issue: 'perdue'),
+        () => insererTraversee(rangAvant: 6),
+      ];
+      for (final insertion in interdites) {
+        await expectLater(insertion(), throwsA(isA<SqliteException>()));
+      }
+    },
+  );
 }

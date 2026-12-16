@@ -25,7 +25,7 @@ class RoutesRepositoryDrift implements RoutesRepository {
             statut: route.statut.name,
           ),
         );
-    return _versEntite(ligne);
+    return routeDepuisLigne(ligne);
   }
 
   @override
@@ -33,16 +33,17 @@ class RoutesRepositoryDrift implements RoutesRepository {
     final requete = _base.select(_base.routes)
       ..orderBy([(t) => OrderingTerm.asc(t.titre)]);
     final lignes = await requete.get();
-    return lignes.map(_versEntite).toList();
+    return lignes.map(routeDepuisLigne).toList();
   }
-
-  RouteDeTraversee _versEntite(RouteLigne ligne) => RouteDeTraversee(
-    id: ligne.id,
-    titre: ligne.titre,
-    nature: NatureDePeril.values.byName(ligne.nature),
-    peril: ligne.peril,
-    usure: ligne.usure,
-    renomPromis: ligne.renomPromis,
-    statut: StatutDeRoute.values.byName(ligne.statut),
-  );
 }
+
+/// Traduit une ligne de la base en entité ; sert aussi au registre des traversées.
+RouteDeTraversee routeDepuisLigne(RouteLigne ligne) => RouteDeTraversee(
+  id: ligne.id,
+  titre: ligne.titre,
+  nature: NatureDePeril.values.byName(ligne.nature),
+  peril: ligne.peril,
+  usure: ligne.usure,
+  renomPromis: ligne.renomPromis,
+  statut: StatutDeRoute.values.byName(ligne.statut),
+);

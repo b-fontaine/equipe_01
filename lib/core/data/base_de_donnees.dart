@@ -4,12 +4,13 @@ import 'package:drift/drift.dart';
 import '../../features/jets/data/table_jets.dart';
 import '../../features/passeurs/data/table_passeurs.dart';
 import '../../features/routes/data/table_routes.dart';
+import '../../features/traversees/data/table_traversees.dart';
 import 'base_de_donnees.steps.dart';
 import 'connexion.dart';
 
 part 'base_de_donnees.g.dart';
 
-@DriftDatabase(tables: [Jets, Passeurs, Routes])
+@DriftDatabase(tables: [Jets, Passeurs, Routes, Traversees])
 class BaseDeDonnees extends _$BaseDeDonnees {
   /// Ouvre la base persistante de l'application, ou celle fournie (base en mémoire des tests).
   BaseDeDonnees([QueryExecutor? executor])
@@ -17,7 +18,7 @@ class BaseDeDonnees extends _$BaseDeDonnees {
 
   /// À augmenter de 1 à chaque changement du schéma (voir docs/ARCHITECTURE.md, section 7).
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -30,6 +31,10 @@ class BaseDeDonnees extends _$BaseDeDonnees {
       // Version 3 : table des routes (story 2).
       from2To3: (m, schema) async {
         await m.createTable(schema.routes);
+      },
+      // Version 4 : table des traversées jugées (stories 3, 4 et 7).
+      from3To4: (m, schema) async {
+        await m.createTable(schema.traversees);
       },
     ),
     beforeOpen: (details) async {

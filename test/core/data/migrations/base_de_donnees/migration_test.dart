@@ -10,6 +10,7 @@ import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
+import 'generated/schema_v4.dart' as v4;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -106,6 +107,44 @@ void main() {
           ),
         ]);
         expect(await newDb.select(newDb.routes).get(), isEmpty);
+      },
+    );
+  });
+
+  // La version 4 ajoute la table traversees : les routes déjà ouvertes doivent survivre.
+  test('la migration de v3 à v4 garde les routes existantes', () async {
+    await verifier.testWithDataIntegrity(
+      oldVersion: 3,
+      newVersion: 4,
+      createOld: v3.DatabaseAtV3.new,
+      createNew: v4.DatabaseAtV4.new,
+      openTestedDatabase: BaseDeDonnees.new,
+      createItems: (batch, oldDb) {
+        batch.insertAll(oldDb.routes, [
+          const v3.RoutesData(
+            id: 1,
+            titre: 'Gué des Saules',
+            nature: 'bete',
+            peril: 17,
+            usure: 6,
+            renomPromis: 100,
+            statut: 'ouverte',
+          ),
+        ]);
+      },
+      validateItems: (newDb) async {
+        expect(await newDb.select(newDb.routes).get(), [
+          const v4.RoutesData(
+            id: 1,
+            titre: 'Gué des Saules',
+            nature: 'bete',
+            peril: 17,
+            usure: 6,
+            renomPromis: 100,
+            statut: 'ouverte',
+          ),
+        ]);
+        expect(await newDb.select(newDb.traversees).get(), isEmpty);
       },
     );
   });

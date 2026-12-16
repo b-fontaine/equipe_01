@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/domain/entities/voie.dart';
 import '../../../core/presentation/lexique.dart';
 import '../../../core/presentation/selecteur_de_role.dart';
+import 'fiche_passeur_page.dart';
 import 'passeurs_cubit.dart';
 import 'passeurs_state.dart';
 
@@ -54,6 +55,10 @@ class PasseursPage extends StatelessWidget {
                             for (final p in passeurs)
                               ListTile(
                                 title: Text(p.nom),
+                                trailing: const Icon(Icons.chevron_right),
+                                onTap: () =>
+                                    Navigator.of(context)
+                                        .push(FichePasseurPage.route(p)),
                                 subtitle: Text(
                                   '${libelleVoie(p.voie)} · rang ${p.rang} · '
                                   'souffle ${p.souffleActuel}',
