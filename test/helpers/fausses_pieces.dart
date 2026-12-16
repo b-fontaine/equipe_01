@@ -4,7 +4,7 @@ import 'package:projet_fil_rouge/core/domain/entities/passeur.dart';
 import 'package:projet_fil_rouge/core/domain/entities/route_de_traversee.dart';
 import 'package:projet_fil_rouge/core/domain/services/horloge.dart';
 import 'package:projet_fil_rouge/features/jets/domain/repositories/jets_repository.dart';
-import 'package:projet_fil_rouge/features/jets/domain/services/source_de_hasard.dart';
+import 'package:projet_fil_rouge/core/domain/services/source_de_hasard.dart';
 import 'package:projet_fil_rouge/features/passeurs/domain/repositories/passeurs_repository.dart';
 import 'package:projet_fil_rouge/features/routes/domain/repositories/routes_repository.dart';
 import 'package:projet_fil_rouge/features/traversees/domain/entities/traversee.dart';

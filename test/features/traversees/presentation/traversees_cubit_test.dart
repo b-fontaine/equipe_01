@@ -6,6 +6,7 @@ import 'package:projet_fil_rouge/core/domain/roles/role.dart';
 import 'package:projet_fil_rouge/core/domain/roles/utilisateur_courant.dart';
 import 'package:projet_fil_rouge/features/traversees/domain/entities/traversee.dart';
 import 'package:projet_fil_rouge/features/traversees/domain/usecases/juger_une_traversee.dart';
+import 'package:projet_fil_rouge/features/traversees/domain/usecases/lancer_le_de_de_lune.dart';
 import 'package:projet_fil_rouge/features/traversees/domain/usecases/lire_traversees.dart';
 import 'package:projet_fil_rouge/features/traversees/presentation/traversees_cubit.dart';
 import 'package:projet_fil_rouge/features/traversees/presentation/traversees_state.dart';
@@ -35,6 +36,7 @@ void main() {
       UtilisateurCourantSimule(role: role),
     ),
     lireTraversees: LireTraversees(repository),
+    lancerLeDeDeLune: LancerLeDeDeLune(FausseSourceDeHasard(14)),
   );
 
   Future<void> juger(TraverseesCubit cubit, int? eclat) =>

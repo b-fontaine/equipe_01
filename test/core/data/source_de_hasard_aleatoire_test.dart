@@ -2,7 +2,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:projet_fil_rouge/features/jets/data/source_de_hasard_aleatoire.dart';
+import 'package:projet_fil_rouge/core/data/source_de_hasard_aleatoire.dart';
 
 void main() {
   test('1 000 tirages d’un d20 restent entre 1 et 20 et atteignent les deux bornes', () {
