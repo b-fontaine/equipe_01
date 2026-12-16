@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/domain/entities/voie.dart';
 import '../../../core/presentation/lexique.dart';
 import '../../../core/presentation/selecteur_de_role.dart';
+import '../../../core/presentation/theme/parchemin.dart';
 import 'fiche_passeur_page.dart';
 import 'passeurs_cubit.dart';
 import 'passeurs_state.dart';
@@ -35,9 +36,8 @@ class PasseursPage extends StatelessWidget {
           PasseursChargement() => const Center(
             child: CircularProgressIndicator(),
           ),
-          PasseursErreur(:final message) => Center(child: Text(message)),
-          PasseursPret(:final passeurs) => Padding(
-            padding: const .all(16),
+          PasseursErreur(:final message) => Parchemin(child: Text(message)),
+          PasseursPret(:final passeurs) => Parchemin(
             child: Column(
               crossAxisAlignment: .start,
               children: [

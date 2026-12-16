@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/presentation/selecteur_de_role.dart';
+import '../../../core/presentation/theme/parchemin.dart';
 import '../domain/entities/jet.dart';
 import 'jets_cubit.dart';
 import 'jets_state.dart';
@@ -31,7 +32,7 @@ class JetsPage extends StatelessWidget {
         },
         builder: (context, state) => switch (state) {
           JetsChargement() => const Center(child: CircularProgressIndicator()),
-          JetsErreur(:final message) => Center(child: Text(message)),
+          JetsErreur(:final message) => Parchemin(child: Text(message)),
           JetsPret() => _Contenu(state),
         },
       ),
@@ -48,8 +49,7 @@ class _Contenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<JetsCubit>();
     final dernier = state.dernierJet;
-    return Padding(
-      padding: const .all(16),
+    return Parchemin(
       child: Column(
         crossAxisAlignment: .start,
         children: [

@@ -2,9 +2,7 @@
 import 'package:get_it/get_it.dart';
 
 import '../../features/jets/data/jets_repository_drift.dart';
-import '../../features/jets/data/source_de_hasard_aleatoire.dart';
 import '../../features/jets/domain/repositories/jets_repository.dart';
-import '../../features/jets/domain/services/source_de_hasard.dart';
 import '../../features/jets/domain/usecases/lancer_un_de.dart';
 import '../../features/jets/domain/usecases/lire_historique.dart';
 import '../../features/jets/domain/usecases/vider_historique.dart';
@@ -23,13 +21,16 @@ import '../../features/routes/presentation/routes_cubit.dart';
 import '../../features/traversees/data/traversees_repository_drift.dart';
 import '../../features/traversees/domain/repositories/traversees_repository.dart';
 import '../../features/traversees/domain/usecases/juger_une_traversee.dart';
+import '../../features/traversees/domain/usecases/lancer_le_de_de_lune.dart';
 import '../../features/traversees/domain/usecases/lire_historique_du_passeur.dart';
 import '../../features/traversees/domain/usecases/lire_traversees.dart';
 import '../../features/traversees/presentation/traversees_cubit.dart';
 import '../data/base_de_donnees.dart';
 import '../data/horloge_systeme.dart';
+import '../data/source_de_hasard_aleatoire.dart';
 import '../domain/roles/utilisateur_courant.dart';
 import '../domain/services/horloge.dart';
+import '../domain/services/source_de_hasard.dart';
 import '../presentation/role_cubit.dart';
 
 final sl = GetIt.instance;
@@ -42,6 +43,9 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
     dispose: (b) => b.close(),
   );
   sl.registerLazySingleton<Horloge>(HorlogeSysteme.new);
+  sl.registerLazySingleton<SourceDeHasard>(
+    () => hasard ?? SourceDeHasardAleatoire(),
+  );
   sl.registerLazySingleton<UtilisateurCourantSimule>(
     UtilisateurCourantSimule.new,
   );
@@ -52,9 +56,6 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
   sl.registerFactory<RoleCubit>(() => RoleCubit(sl()));
 
   // Feature jets : data, puis domain, puis presentation.
-  sl.registerLazySingleton<SourceDeHasard>(
-    () => hasard ?? SourceDeHasardAleatoire(),
-  );
   sl.registerLazySingleton<JetsRepository>(() => JetsRepositoryDrift(sl()));
   sl.registerFactory<LancerUnDe>(() => LancerUnDe(sl(), sl(), sl()));
   sl.registerFactory<LireHistorique>(() => LireHistorique(sl()));
@@ -90,12 +91,17 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
     () => TraverseesRepositoryDrift(sl()),
   );
   sl.registerFactory<JugerUneTraversee>(() => JugerUneTraversee(sl(), sl()));
+  sl.registerFactory<LancerLeDeDeLune>(() => LancerLeDeDeLune(sl()));
   sl.registerFactory<LireTraversees>(() => LireTraversees(sl()));
   sl.registerFactory<LireHistoriqueDuPasseur>(
     () => LireHistoriqueDuPasseur(sl()),
   );
   sl.registerFactory<TraverseesCubit>(
-    () => TraverseesCubit(jugerUneTraversee: sl(), lireTraversees: sl()),
+    () => TraverseesCubit(
+      jugerUneTraversee: sl(),
+      lireTraversees: sl(),
+      lancerLeDeDeLune: sl(),
+    ),
   );
   // Fiche d'un passeur : lit l'historique de ses traversées.
   sl.registerFactory<FichePasseurCubit>(

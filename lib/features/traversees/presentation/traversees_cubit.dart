@@ -6,6 +6,7 @@ import '../../../core/domain/entities/route_de_traversee.dart';
 import '../../../core/domain/roles/require_role.dart';
 import '../domain/regles/juger_traversee.dart';
 import '../domain/usecases/juger_une_traversee.dart';
+import '../domain/usecases/lancer_le_de_de_lune.dart';
 import '../domain/usecases/lire_traversees.dart';
 import 'traversees_state.dart';
 
@@ -13,10 +14,12 @@ class TraverseesCubit extends Cubit<TraverseesState> {
   TraverseesCubit({
     required this._jugerUneTraversee,
     required this._lireTraversees,
+    required this._lancerLeDeDeLune,
   }) : super(const TraverseesChargement());
 
   final JugerUneTraversee _jugerUneTraversee;
   final LireTraversees _lireTraversees;
+  final LancerLeDeDeLune _lancerLeDeDeLune;
 
   Future<void> charger() async {
     emit(const TraverseesChargement());
@@ -26,6 +29,9 @@ class TraverseesCubit extends Cubit<TraverseesState> {
       emit(TraverseesErreur('Lecture du registre impossible : $e'));
     }
   }
+
+  /// Lance le dé et renvoie sa valeur ; rien n'est jugé.
+  int lancerLeDe() => _lancerLeDeDeLune();
 
   /// Juge une traversée. Un [eclat] nul veut dire que la saisie n'était pas un nombre :
   /// il est remplacé par 0, que la règle refuse.

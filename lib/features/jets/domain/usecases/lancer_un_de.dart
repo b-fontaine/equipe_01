@@ -1,9 +1,9 @@
 // Cas d'usage : lancer un dé, appliquer la règle de réussite et enregistrer le jet.
 import '../../../../core/domain/services/horloge.dart';
+import '../../../../core/domain/services/source_de_hasard.dart';
 import '../entities/jet.dart';
 import '../regles/est_reussite.dart';
 import '../repositories/jets_repository.dart';
-import '../services/source_de_hasard.dart';
 
 class LancerUnDe {
   LancerUnDe(this._repository, this._hasard, this._horloge);

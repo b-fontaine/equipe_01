@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/di/injection.dart';
 import 'core/presentation/accueil.dart';
 import 'core/presentation/role_cubit.dart';
+import 'core/presentation/theme/theme_du_comptoir.dart';
 import 'features/jets/presentation/jets_cubit.dart';
 import 'features/passeurs/presentation/passeurs_cubit.dart';
 import 'features/routes/presentation/routes_cubit.dart';
@@ -25,7 +26,7 @@ class App extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'Projet fil rouge',
-        theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.indigo)),
+        theme: themeDuComptoir(),
         // Libellés internes de Material (boutons, infobulles, dates) en français.
         locale: const Locale('fr', 'FR'),
         supportedLocales: const [Locale('fr', 'FR')],

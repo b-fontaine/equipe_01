@@ -6,6 +6,7 @@ import '../../../core/domain/entities/nature_de_peril.dart';
 import '../../../core/domain/entities/route_de_traversee.dart';
 import '../../../core/presentation/lexique.dart';
 import '../../../core/presentation/selecteur_de_role.dart';
+import '../../../core/presentation/theme/parchemin.dart';
 import 'routes_cubit.dart';
 import 'routes_state.dart';
 
@@ -35,7 +36,7 @@ class RoutesPage extends StatelessWidget {
           RoutesChargement() => const Center(
             child: CircularProgressIndicator(),
           ),
-          RoutesErreur(:final message) => Center(
+          RoutesErreur(:final message) => Parchemin(
             child: Column(
               mainAxisSize: .min,
               children: [
@@ -48,8 +49,7 @@ class RoutesPage extends StatelessWidget {
               ],
             ),
           ),
-          RoutesPret(:final routes) => Padding(
-            padding: const .all(16),
+          RoutesPret(:final routes) => Parchemin(
             child: Column(
               crossAxisAlignment: .start,
               children: [

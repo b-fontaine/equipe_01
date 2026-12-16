@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/di/injection.dart';
 import '../../../core/domain/entities/passeur.dart';
 import '../../../core/presentation/lexique.dart';
+import '../../../core/presentation/theme/parchemin.dart';
 import '../../traversees/presentation/traversees_page.dart';
 import 'fiche_passeur_cubit.dart';
 import 'fiche_passeur_state.dart';
@@ -27,8 +28,7 @@ class FichePasseurPage extends StatelessWidget {
     final textes = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(title: Text(passeur.nom)),
-      body: Padding(
-        padding: const .all(16),
+      body: Parchemin(
         child: Column(
           crossAxisAlignment: .start,
           children: [

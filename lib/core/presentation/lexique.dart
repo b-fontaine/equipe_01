@@ -33,3 +33,12 @@ String libelleIssue(Issue issue) => switch (issue) {
   Issue.tenuePleineLune => 'Pleine cendrelune, passage tenu',
   Issue.rompueLuneNoire => 'Lune noire, passage rompu',
 };
+
+/// Nom du décor affiché pour une nature de péril ; nul tant qu'aucune route n'est choisie.
+String libelleDecor(NatureDePeril? nature) => switch (nature) {
+  null => 'La brume attend',
+  NatureDePeril.bete => 'La forêt aux yeux jaunes',
+  NatureDePeril.terrain => 'Le col brisé',
+  NatureDePeril.mirage => 'La brume qui ment',
+  NatureDePeril.faction => 'Le pont des péages',
+};

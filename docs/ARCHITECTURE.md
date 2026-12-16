@@ -30,17 +30,17 @@ lib/
 │   ├── di/injection.dart      l'annuaire get_it (section 3)
 │   ├── data/                  la base drift, son ouverture, l'horloge système
 │   ├── domain/roles/          rôles, utilisateur courant simulé, garde RequireRole
-│   ├── domain/services/       contrats communs (ex. : horloge.dart)
+│   ├── domain/services/       contrats communs (ex. : horloge.dart, source_de_hasard.dart)
 │   ├── domain/entities/       entités utilisées par plusieurs fonctionnalités (ex. : passeur.dart)
 │   ├── domain/regles/         règles communes (ex. : souffle.dart)
-│   └── presentation/          sélecteur de rôle ; lexique.dart (libellés communs, voir section 6)
+│   └── presentation/          sélecteur de rôle ; lexique.dart (libellés communs, voir section 6) ; theme/ (parchemin, couleurs)
 └── features/
     └── <fonctionnalite>/      nom en snake_case, sans accent (ex. : jets)
         ├── domain/
         │   ├── entities/      les objets métier (ex. : jet.dart)
         │   ├── regles/        les règles pures, sans base ni écran (ex. : est_reussite.dart)
         │   ├── repositories/  les contrats d'accès aux données
-        │   ├── services/      les autres contrats (ex. : source_de_hasard.dart)
+        │   ├── services/      les autres contrats, propres à la fonctionnalité
         │   └── usecases/      une action de l'utilisateur = un fichier (ex. : lancer_un_de.dart)
         ├── data/              tables drift, implémentations des contrats
         └── presentation/      page, Cubit ou BLoC, états
@@ -120,7 +120,7 @@ Exemples : `test/scenarios/jets/lancer_un_de.feature`, `test/steps/`, `test/feat
 - `flutter_test` : `test(…)` pour une règle, `testWidgets(…)` pour un écran. Un **test paramétré** parcourt une liste de cas (voir `est_reussite_test.dart`).
 - `bloc_test` : `blocTest(…)` vérifie la suite d'états d'un Cubit ou d'un BLoC.
 - `mocktail` : fabrique une fausse pièce dont on dicte les réponses (`MockJetsRepository` dans `test/helpers/fausses_pieces.dart`).
-- Le **hasard** et l'**heure** ne sont jamais lus directement dans `domain` : ils sont injectés, pour que les tests soient reproductibles. L'heure sert à toutes les fonctionnalités : son contrat `Horloge` est dans `lib/core/domain/services/horloge.dart`, l'implémentation `HorlogeSysteme` dans `lib/core/data/horloge_systeme.dart`, et les tests utilisent `FausseHorloge` (`test/helpers/fausses_pieces.dart`). Le hasard, propre aux jets, suit le même schéma dans la fonctionnalité (`SourceDeHasard`, `SourceDeHasardAleatoire`, `FausseSourceDeHasard`).
+- Le **hasard** et l'**heure** ne sont jamais lus directement dans `domain` : ils sont injectés, pour que les tests soient reproductibles. L'heure sert à toutes les fonctionnalités : son contrat `Horloge` est dans `lib/core/domain/services/horloge.dart`, l'implémentation `HorlogeSysteme` dans `lib/core/data/horloge_systeme.dart`, et les tests utilisent `FausseHorloge` (`test/helpers/fausses_pieces.dart`). Le hasard suit le même schéma (`SourceDeHasard` dans `lib/core/domain/services/`, `SourceDeHasardAleatoire` dans `lib/core/data/`, `FausseSourceDeHasard` dans les tests).
 
 ### Dart moderne : écritures à reconnaître
 
