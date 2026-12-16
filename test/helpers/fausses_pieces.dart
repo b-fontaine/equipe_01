@@ -7,6 +7,8 @@ import 'package:projet_fil_rouge/features/jets/domain/repositories/jets_reposito
 import 'package:projet_fil_rouge/features/jets/domain/services/source_de_hasard.dart';
 import 'package:projet_fil_rouge/features/passeurs/domain/repositories/passeurs_repository.dart';
 import 'package:projet_fil_rouge/features/routes/domain/repositories/routes_repository.dart';
+import 'package:projet_fil_rouge/features/traversees/domain/entities/traversee.dart';
+import 'package:projet_fil_rouge/features/traversees/domain/repositories/traversees_repository.dart';
 
 /// Source de hasard qui renvoie toujours la même valeur.
 class FausseSourceDeHasard implements SourceDeHasard {
@@ -63,4 +65,29 @@ class FauxRoutesRepository implements RoutesRepository {
     if (enPanne) throw Exception('base indisponible');
     return List.of(routes);
   }
+}
+
+/// Registre des traversées en mémoire ; [enPanne] simule une base indisponible.
+class FauxTraverseesRepository implements TraverseesRepository {
+  final traversees = <Traversee>[];
+  bool enPanne = false;
+
+  @override
+  Future<Traversee> enregistrer(Traversee traversee) async {
+    final enregistree = traversee.copierAvecId(traversees.length + 1);
+    traversees.add(enregistree);
+    return enregistree;
+  }
+
+  @override
+  Future<List<Traversee>> toutes() async {
+    if (enPanne) throw Exception('base indisponible');
+    return traversees.reversed.toList();
+  }
+
+  @override
+  Future<List<Traversee>> duPasseur(int passeurId) async => [
+    for (final t in await toutes())
+      if (t.passeur.id == passeurId) t,
+  ];
 }
