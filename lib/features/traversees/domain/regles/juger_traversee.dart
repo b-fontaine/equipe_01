@@ -3,21 +3,12 @@
 // Les autres sous-règles (souffle, usure, renom, rang) viendront dans les stories suivantes.
 import 'package:equatable/equatable.dart';
 
+import '../../../../core/domain/entities/issue.dart';
 import '../../../../core/domain/entities/passeur.dart';
 import '../../../../core/domain/entities/route_de_traversee.dart';
 import 'aptitude.dart';
 
-/// Issue d'une traversée ; [code] est le code du domaine, enregistré tel quel.
-enum Issue {
-  tenue('tenue'),
-  rompue('rompue'),
-  tenuePleineLune('tenue_pleine_lune'),
-  rompueLuneNoire('rompue_lune_noire');
-
-  const Issue(this.code);
-
-  final String code;
-}
+export '../../../../core/domain/entities/issue.dart';
 
 /// Erreur levée quand l'éclat n'est pas un entier de 1 à 20 ; rien n'est jugé.
 class EclatInvalide implements Exception {

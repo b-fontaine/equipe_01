@@ -1,4 +1,5 @@
 // Libellés affichés du monde, écrits une seule fois. Le domaine ne connaît que les codes.
+import '../domain/entities/issue.dart';
 import '../domain/entities/nature_de_peril.dart';
 import '../domain/entities/route_de_traversee.dart';
 import '../domain/entities/voie.dart';
@@ -23,4 +24,12 @@ String libelleNature(NatureDePeril nature) => switch (nature) {
 String libelleStatut(StatutDeRoute statut) => switch (statut) {
   StatutDeRoute.ouverte => 'ouverte',
   StatutDeRoute.fermee => 'fermée',
+};
+
+/// Nom affiché de l'issue d'une traversée.
+String libelleIssue(Issue issue) => switch (issue) {
+  Issue.tenue => 'Passage tenu',
+  Issue.rompue => 'Passage rompu',
+  Issue.tenuePleineLune => 'Pleine cendrelune, passage tenu',
+  Issue.rompueLuneNoire => 'Lune noire, passage rompu',
 };

@@ -25,7 +25,7 @@ class PasseursRepositoryDrift implements PasseursRepository {
             proprietaire: passeur.proprietaire,
           ),
         );
-    return _versEntite(ligne);
+    return passeurDepuisLigne(ligne);
   }
 
   @override
@@ -33,16 +33,17 @@ class PasseursRepositoryDrift implements PasseursRepository {
     final requete = _base.select(_base.passeurs)
       ..orderBy([(t) => OrderingTerm.asc(t.nom)]);
     final lignes = await requete.get();
-    return lignes.map(_versEntite).toList();
+    return lignes.map(passeurDepuisLigne).toList();
   }
-
-  Passeur _versEntite(PasseurLigne ligne) => Passeur(
-    id: ligne.id,
-    nom: ligne.nom,
-    voie: Voie.values.byName(ligne.voieCode),
-    rang: ligne.rang,
-    renom: ligne.renom,
-    souffleActuel: ligne.souffleActuel,
-    proprietaire: ligne.proprietaire,
-  );
 }
+
+/// Traduit une ligne de la base en entité ; sert aussi au registre des traversées.
+Passeur passeurDepuisLigne(PasseurLigne ligne) => Passeur(
+  id: ligne.id,
+  nom: ligne.nom,
+  voie: Voie.values.byName(ligne.voieCode),
+  rang: ligne.rang,
+  renom: ligne.renom,
+  souffleActuel: ligne.souffleActuel,
+  proprietaire: ligne.proprietaire,
+);

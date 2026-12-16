@@ -1,6 +1,5 @@
 // Tests du cas d'usage JugerUneTraversee : réservé au greffier, jugement enregistré une seule fois.
 import 'package:flutter_test/flutter_test.dart';
-import 'package:projet_fil_rouge/core/domain/entities/issue.dart';
 import 'package:projet_fil_rouge/core/domain/entities/route_de_traversee.dart';
 import 'package:projet_fil_rouge/core/domain/roles/require_role.dart';
 import 'package:projet_fil_rouge/core/domain/roles/role.dart';
