@@ -26,6 +26,7 @@ ThemeData themeDuComptoir() {
     outline: const Color(0xFF7A5A36),
   );
   return ThemeData(
+    fontFamily: 'Almendra',
     colorScheme: couleurs,
     scaffoldBackgroundColor: CouleursDuComptoir.bois,
     appBarTheme: const AppBarTheme(

@@ -50,3 +50,13 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # Écriture à la plume : police Almendra, licence libre OFL. Le texte de la licence doit
+  # accompagner la police partout où elle est publiée, donc aussi dans le site web.
+  assets:
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: Almendra
+      fonts:
+        - asset: assets/fonts/Almendra-Regular.ttf
+        - asset: assets/fonts/Almendra-Bold.ttf
+          weight: 700
